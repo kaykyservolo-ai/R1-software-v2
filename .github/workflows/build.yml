@@ -21,14 +21,30 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Conferir arquivos
+        run: |
+          echo "Arquivos no repositorio:"
+          ls -la
+          if [ ! -f "r1-v10.zip" ]; then
+            echo "ERRO: r1-v10.zip nao foi enviado ainda!"
+            exit 1
+          fi
+          echo "Zip encontrado, tamanho:"
+          ls -lh r1-v10.zip
+
       - name: Descompactar app
         run: |
-          ls -la
-          unzip -o "r1-v7.zip"
-          ls -la app/src/main/assets/
+          unzip -o "r1-v10.zip"
+          echo "Arquivos do app:"
+          find app -type f
+          echo "Conferindo versao:"
+          grep -o "R1 V[0-9]*" app/src/main/assets/index.html || echo "Versao nao encontrada no HTML"
 
       - name: Compilar APK
         run: gradle assembleDebug --stacktrace
+
+      - name: Conferir APK gerado
+        run: ls -lh app/build/outputs/apk/debug/
 
       - name: Enviar APK
         uses: actions/upload-artifact@v4
