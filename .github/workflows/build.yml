@@ -16,8 +16,8 @@ jobs:
           gradle-version: '8.9'
       - run: |
           ls -la
-          if [ ! -f "r1-fabrica2.zip" ]; then
-            echo "ERRO: r1-fabrica2.zip nao foi enviado ainda!"
+          if [ ! -f "r1-fabrica3.zip" ]; then
+            echo "ERRO: r1-fabrica3.zip nao foi enviado ainda!"
             exit 1
           fi
           unzip -o "r1-fabrica2.zip"
