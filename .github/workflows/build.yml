@@ -24,7 +24,7 @@ jobs:
       - name: Descompactar app
         run: |
           ls -la
-          unzip -o "r1-v6.zip"
+          unzip -o "r1-v7.zip"
           ls -la app/src/main/assets/
 
       - name: Compilar APK
