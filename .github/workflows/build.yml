@@ -16,12 +16,12 @@ jobs:
           gradle-version: '8.9'
       - run: |
           ls -la
-          if [ ! -f "r1-fabrica6.zip" ]; then
-            echo "ERRO: r1-fabrica6.zip nao foi enviado ainda!"
+          if [ ! -f "r1-fabrica7.zip" ]; then
+            echo "ERRO: r1-fabrica7.zip nao foi enviado ainda!"
             exit 1
           fi
-          unzip -o "r1-fabrica6.zip"
-          grep -o "V6" app/src/main/assets/index.html | head -1
+          unzip -o "r1-fabrica7.zip"
+          grep -o "V7" app/src/main/assets/index.html | head -1
       - run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
