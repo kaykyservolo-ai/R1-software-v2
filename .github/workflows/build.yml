@@ -20,7 +20,7 @@ jobs:
             echo "ERRO: r1-fabrica3.zip nao foi enviado ainda!"
             exit 1
           fi
-          unzip -o "r1-fabrica2.zip"
+          unzip -o "r1-fabrica3.zip"
           grep -o "CONECTAR E VOLTAR" app/src/main/assets/index.html
       - run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
