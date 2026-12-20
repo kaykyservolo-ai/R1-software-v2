@@ -16,14 +16,14 @@ jobs:
           gradle-version: '8.7'
       - run: |
           ls -la
-          if [ ! -f "software-r1-polling-v3.zip" ]; then
-            echo "ERRO: software-r1-polling-v3.zip nao foi enviado ainda!"
+          if [ ! -f "teste-polling.zip" ]; then
+            echo "ERRO: teste-polling.zip nao foi enviado ainda!"
             exit 1
           fi
-          unzip -o "software-r1-polling-v3.zip"
-          grep -o "POLLING V3" app/src/main/assets/index.html | head -1
+          unzip -o "teste-polling.zip"
+          grep -o "TESTE POLLING" app/src/main/assets/index.html | head -1
       - run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: R1-Config-APK
+          name: Teste-Polling-APK
           path: app/build/outputs/apk/debug/app-debug.apk
