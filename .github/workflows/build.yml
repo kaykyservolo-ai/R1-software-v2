@@ -9,6 +9,6 @@ jobs:
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.7'}
-      - run: unzip -o software-r1-conferir.zip -d src && echo "sdk.dir=$ANDROID_HOME" > src/local.properties && cd src && gradle assembleDebug --no-daemon
+      - run: unzip -o software-r1-macro-botao.zip -d src && echo "sdk.dir=$ANDROID_HOME" > src/local.properties && cd src && gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with: {name: R1-Fabrica-APK, path: src/app/build/outputs/apk/debug/app-debug.apk}
