@@ -16,11 +16,11 @@ jobs:
           gradle-version: '8.9'
       - run: |
           ls -la
-          if [ ! -f "r1-passo-bateria-v3.zip" ]; then
-            echo "ERRO: r1-passo-bateria-v3.zip nao foi enviado ainda!"
+          if [ ! -f "r1-passo-bateria-v4.zip" ]; then
+            echo "ERRO: r1-passo-bateria-v4.zip nao foi enviado ainda!"
             exit 1
           fi
-          unzip -o "r1-passo-bateria-v3.zip"
+          unzip -o "r1-passo-bateria-v4.zip"
       - run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
