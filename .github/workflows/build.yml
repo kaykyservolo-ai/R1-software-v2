@@ -16,12 +16,12 @@ jobs:
           gradle-version: '8.7'
       - run: |
           ls -la
-          if [ ! -f "software-r1-polling-v2.zip" ]; then
-            echo "ERRO: software-r1-polling-v2.zip nao foi enviado ainda!"
+          if [ ! -f "software-r1-polling-v3.zip" ]; then
+            echo "ERRO: software-r1-polling-v3.zip nao foi enviado ainda!"
             exit 1
           fi
-          unzip -o "software-r1-polling-v2.zip"
-          grep -o "POLLING V2" app/src/main/assets/index.html | head -1
+          unzip -o "software-r1-polling-v3.zip"
+          grep -o "POLLING V3" app/src/main/assets/index.html | head -1
       - run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
