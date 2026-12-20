@@ -1,14 +1,26 @@
 name: Build APK
-on: [push, workflow_dispatch]
+
+on:
+  workflow_dispatch:
+  push:
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with: {distribution: temurin, java-version: '17'}
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Descompactar o zip
+        run: unzip -o teste-lod.zip
       - uses: gradle/actions/setup-gradle@v4
-        with: {gradle-version: '8.7'}
-      - run: unzip -o software-r1-macro-corrigida.zip -d src && cd src && gradle assembleDebug --no-daemon
+        with:
+          gradle-version: '8.7'
+      - name: Gerar o APK
+        run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
-        with: {name: Software-R1-APK, path: src/app/build/outputs/apk/debug/app-debug.apk}
+        with:
+          name: teste-lod-apk
+          path: app/build/outputs/apk/debug/*.apk
