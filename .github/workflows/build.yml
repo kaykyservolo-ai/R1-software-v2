@@ -16,14 +16,14 @@ jobs:
           gradle-version: '8.7'
       - run: |
           ls -la
-          if [ ! -f "teste-rgb-botao-v4.zip" ]; then
-            echo "ERRO: teste-rgb-botao-v4.zip nao foi enviado ainda!"
+          if [ ! -f "teste-rgb-botao-v5.zip" ]; then
+            echo "ERRO: teste-rgb-botao-v5.zip nao foi enviado ainda!"
             exit 1
           fi
-          unzip -o "teste-rgb-botao-v4.zip"
-          grep -o "TESTE RGB BOTAO V4" app/src/main/assets/index.html | head -1
+          unzip -o "teste-rgb-botao-v5.zip"
+          grep -o "TESTE RGB BOTAO V5" app/src/main/assets/index.html | head -1
       - run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: Teste-RGB-Botao-V4-APK
+          name: Teste-RGB-Botao-V5-APK
           path: app/build/outputs/apk/debug/app-debug.apk
