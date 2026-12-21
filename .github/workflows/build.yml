@@ -16,14 +16,14 @@ jobs:
           gradle-version: '8.7'
       - run: |
           ls -la
-          if [ ! -f "teste-rgb-config.zip" ]; then
-            echo "ERRO: teste-rgb-config.zip nao foi enviado ainda!"
+          if [ ! -f "teste-luz-sempre.zip" ]; then
+            echo "ERRO: teste-luz-sempre.zip nao foi enviado ainda!"
             exit 1
           fi
-          unzip -o "teste-rgb-config.zip"
-          grep -o "TESTE RGB CONFIG" app/src/main/assets/index.html | head -1
+          unzip -o "teste-luz-sempre.zip"
+          grep -o "TESTE LUZ SEMPRE" app/src/main/assets/index.html | head -1
       - run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: Teste-RGB-Config-APK
+          name: Teste-Luz-Sempre-APK
           path: app/build/outputs/apk/debug/app-debug.apk
