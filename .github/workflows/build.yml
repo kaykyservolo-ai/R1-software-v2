@@ -1,5 +1,4 @@
-name: Software R1 v12
-run-name: Software R1 v12
+name: Build Software R1 v12
 
 on:
   push:
@@ -28,19 +27,6 @@ jobs:
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
-
-      - name: Abrir o zip do app
-        run: |
-          if [ ! -f settings.gradle ]; then
-            for z in *.zip; do
-              if [ -f "$z" ]; then unzip -o "$z"; fi
-            done
-          fi
-          if [ ! -f settings.gradle ]; then
-            d=$(find . -maxdepth 3 -name settings.gradle | head -1)
-            if [ -n "$d" ]; then cp -r "$(dirname "$d")/." .; fi
-          fi
-          ls -la
 
       - name: Compilar o app
         run: gradle assembleDebug --stacktrace
