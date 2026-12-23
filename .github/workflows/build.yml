@@ -16,14 +16,14 @@ jobs:
           gradle-version: '8.7'
       - run: |
           ls -la
-          if [ ! -f "teste-clique-ms-v5.zip" ]; then
-            echo "ERRO: teste-clique-ms-v5.zip nao foi enviado ainda!"
+          if [ ! -f "teste-ripple.zip" ]; then
+            echo "ERRO: teste-ripple.zip nao foi enviado ainda!"
             exit 1
           fi
-          unzip -o "teste-clique-ms-v5.zip"
-          grep -o "Em quantos ms teu clique chega" app/src/main/java/com/testeclique/app/MainActivity.java | head -1
+          unzip -o "teste-ripple.zip"
+          grep -o "TESTE RIPPLE" app/src/main/assets/index.html | head -1
       - run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: Teste-Clique-Ms-V5-APK
+          name: Teste-Ripple-APK
           path: app/build/outputs/apk/debug/app-debug.apk
