@@ -16,14 +16,14 @@ jobs:
           gradle-version: '8.7'
       - run: |
           ls -la
-          if [ ! -f "teste-ripple-v2.zip" ]; then
-            echo "ERRO: teste-ripple-v2.zip nao foi enviado ainda!"
+          if [ ! -f "teste-ripple-v3.zip" ]; then
+            echo "ERRO: teste-ripple-v3.zip nao foi enviado ainda!"
             exit 1
           fi
-          unzip -o "teste-ripple-v2.zip"
+          unzip -o "teste-ripple-v3.zip"
           grep -o "TESTE RIPPLE" app/src/main/assets/index.html | head -1
       - run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: Teste-Ripple-V2-APK
+          name: Teste-Ripple-V3-APK
           path: app/build/outputs/apk/debug/app-debug.apk
