@@ -16,14 +16,14 @@ jobs:
           gradle-version: '8.7'
       - run: |
           ls -la
-          if [ ! -f "teste-power-management-v4.zip" ]; then
-            echo "ERRO: teste-power-management-v4.zip nao foi enviado ainda!"
+          if [ ! -f "software-r1-v19-power-management.zip" ]; then
+            echo "ERRO: software-r1-v19-power-management.zip nao foi enviado ainda!"
             exit 1
           fi
-          unzip -o "teste-power-management-v4.zip"
-          grep -o "SEM LER O MOUSE" app/src/main/assets/index.html | head -1
+          unzip -o "software-r1-v19-power-management.zip"
+          grep -o "POWER MANAGEMENT" app/src/main/assets/index.html | head -1
       - run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: Teste-Power-V4-APK
+          name: Software-R1-V19-APK
           path: app/build/outputs/apk/debug/app-debug.apk
