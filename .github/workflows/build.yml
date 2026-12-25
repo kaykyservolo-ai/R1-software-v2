@@ -16,14 +16,14 @@ jobs:
           gradle-version: '8.7'
       - run: |
           ls -la
-          if [ ! -f "teste-modo4-sem-piscar.zip" ]; then
-            echo "ERRO: teste-modo4-sem-piscar.zip nao foi enviado ainda!"
+          if [ ! -f "software-r1-v23-modo4-sem-piscar.zip" ]; then
+            echo "ERRO: software-r1-v23-modo4-sem-piscar.zip nao foi enviado ainda!"
             exit 1
           fi
-          unzip -o "teste-modo4-sem-piscar.zip"
+          unzip -o "software-r1-v23-modo4-sem-piscar.zip"
           grep -o "by kayky" app/src/main/assets/index.html | head -1
       - run: gradle assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: Teste-Modo4-Sem-Piscar-APK
+          name: Software-R1-V23-APK
           path: app/build/outputs/apk/debug/app-debug.apk
